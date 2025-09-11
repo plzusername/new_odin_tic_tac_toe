@@ -10,6 +10,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    position: relative;
 }
 
 body{
@@ -76,12 +77,193 @@ footer span{
 
 }
 
-.messages-container{
-    position: absolute;
-    display: none;
-    width: 100%;
+.game-section{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
     height: 100%;
     z-index: -1;
     opacity: 0;
-    background-color: rgba(41, 43, 44, 0.3);
+    transition: 0.25s ease-in-out;
+}
+
+main{
+    display: flex;
+    flex-direction: column;
+}
+
+.intro-section{
+    color: white;
+    max-width: 550px;
+    font-size: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    flex-direction: column;
+    z-index: -1;
+    opacity: 0;
+    transition: 0.25s ease-in-out;
+    display: none;
+}
+
+.game-section.active, .intro-section.active{
+    z-index: 1;
+    opacity: 1;
+    display: flex;
+}
+
+.yourself-span{
+    font-style: italic;
+}
+
+.points-span{
+    font-weight: 900;
+    color: rgb(134, 194, 50);
+}
+
+.intro-text{
+    position: relative;
+    margin-bottom: 4rem;
+}
+
+.intro-text::first-letter{
+    color: rgb(134, 194, 50);
+    font-weight: 900;
+}
+
+.input-container{
+    display: flex;
+    flex-direction: column;
+    width: 55%;
+    text-align: left;
+}
+
+.input-container > *{
+    flex: 1;
+}
+
+.input-container input{
+    padding: 8px;
+    background-color: rgb(64, 68, 71);
+    border-radius: 4px;
+    border: none;
+    margin-top: 4px;
+    margin-bottom: 3rem;
+    color: rgb(134, 194, 50);
+    transition: 0.1s ease-in;
+    font-size: 18px;
+    font-weight: 900;
+}
+
+.input-container input:focus{
+    outline: 2px solid rgb(134, 194, 50);
+}
+
+.intro-section button{
+    color: rgb(34, 38, 41);
+    background-color: white;
+    transition: 0.2s ease-in-out;
+    padding: 16px 32px;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: 900;
+}
+
+.intro-section button:hover{
+    background-color: rgb(134, 194, 50);
+    scale: 1.2;
+    cursor: pointer;
+}
+
+.message-container{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(245, 245, 245, 0.35);
+    z-index: -1;
+    transition: ease 0.5s;
+    opacity: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.message-1{
+    font-family: 'Boogaloo';
+    color: rgb(134, 194, 50);
+    font-size: 64px;
+    font-weight: 900;
+}
+
+.message-2{
+    font-family: 'Boogaloo';
+    color: white;
+    font-size: 48px;
+    font-weight: 900;
+}
+
+.message-container.active{
+    z-index: 10;
+    opacity: 1;
+}
+
+.grid-container{
+    display: grid;
+    grid-template: repeat(3, 180px) / repeat(3, 180px);
+    height: 100%;
+}
+
+.grid-container > *{
+    outline: 5px solid rgb(84, 88, 91);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3rem;
+    font-weight: 900;
+    text-align: center;
+    color: white;
+}
+
+.grid-container > *:hover{
+    cursor: pointer;
+    background: radial-gradient(rgb(154, 158, 151), transparent);
+}
+
+.x{
+    color: rgb(134, 194, 50);
+}
+
+.scores-section{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 2rem;
+}
+
+.player-1, .player-2{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.player-1-score{
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+}
+.player-1-name{
+    color: white;
+}
+.player-2-score{
+    background-color: rgb(134, 194, 50);
+    padding: 20px;
+    border-radius: 8px;
+
+}
+.player-2-name{
+    color: rgb(134, 194, 50);
 }
