@@ -218,7 +218,7 @@ const gameInterface = (function (){
 
         DOMmethods.renderScores()
 
-        // DOMmethods.displayMessages('Are you ready ' + inputName + '?', 'You play as sosij as well')
+        DOMmethods.displayMessages('Are you ready ' + inputName + '?', 'You play as sosij as well')
 
         DOMmethods.deActivateSection(introSection)
         DOMmethods.activateSection(gameSection)
